@@ -31,6 +31,7 @@ Postgres is exposed on host port **5433** (not the default 5432) so it doesn't c
 cd backend
 cp .env.example .env
 uv sync
+uv run alembic upgrade head   # create/update the database tables
 uv run uvicorn app.main:app --reload
 ```
 
@@ -54,6 +55,17 @@ Backend (from `backend/`, with Postgres running):
 uv run ruff check .
 uv run ruff format --check .
 uv run pytest
+```
+
+Tests use a separate database, `docextract_test`, on the same Postgres server. It is created automatically, rebuilt from the Alembic migrations on every run, and each test is rolled back afterwards. Set `TEST_DATABASE_URL` to point tests elsewhere.
+
+### Database migrations
+
+After changing `app/models.py`:
+
+```bash
+uv run alembic revision --autogenerate -m "describe the change"   # then review the generated file
+uv run alembic upgrade head
 ```
 
 Frontend (from `frontend/`):
