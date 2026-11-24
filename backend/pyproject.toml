@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "DocExtract API: extract structured data from PDF invoices and receipts"
 requires-python = ">=3.12"
 dependencies = [
+    "alembic>=1.20.1",
     "fastapi>=0.165.0",
     "psycopg[binary]>=3.3.9",
     "pydantic-settings>=2.16.3",
@@ -25,6 +26,11 @@ target-version = "py312"
 [tool.ruff.lint]
 # E/F: pycodestyle + pyflakes, I: import sorting, UP: modern syntax, B: common bugs
 select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.isort]
+# Our migrations folder is named "alembic", which would make ruff treat the alembic
+# package as local code. Tell it the package is third-party.
+known-third-party = ["alembic"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
