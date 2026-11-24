@@ -21,3 +21,6 @@ backend/storage/
 .DS_Store
 .idea/
 .vscode/
+
+# Local Claude Code settings
+.claude/
